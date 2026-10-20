@@ -1,0 +1,265 @@
+@import "tailwindcss";
+
+/* Mobile first: base styles are the phone, min-width queries enlarge.
+   Tokens follow the approved split-hero mockup (docs/layout-options-2026-10-20/option-b-split-hero-v3.html). */
+
+:root {
+  --ink: #0e0e10;
+  --ink-2: #3c3c42;
+  --ink-3: #6d6d76;
+  --paper: #fff;
+  --wash: #f4f4f5;
+  --hair: rgba(14, 14, 16, 0.1);
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ink: #e8edf2;
+    --ink-2: #c3ccd5;
+    --ink-3: #9aa6b3;
+    --paper: #0f151c;
+    --wash: #18212b;
+    --hair: #2a3542;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --ink: #e8edf2;
+  --ink-2: #c3ccd5;
+  --ink-3: #9aa6b3;
+  --paper: #0f151c;
+  --wash: #18212b;
+  --hair: #2a3542;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.5 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+p {
+  color: var(--ink-2);
+}
+
+a {
+  color: inherit;
+}
+
+h1 {
+  font-size: 28px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+h2 {
+  font-size: 21px;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  font-weight: 650;
+  margin-bottom: 8px;
+}
+
+h3 {
+  font-size: 17px;
+  font-weight: 650;
+}
+
+section p,
+section li,
+section dd {
+  font-size: 15px;
+}
+
+.wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* Screenshots */
+.shot-img {
+  display: block;
+  min-width: 0;
+}
+
+.shot-img img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  outline: 1px solid var(--hair);
+  outline-offset: -1px;
+}
+
+/* Walkthrough video */
+.walkthrough {
+  display: grid;
+  gap: 12px;
+  padding: 0 0 32px;
+}
+
+.walkthrough video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1440 / 900;
+  background: var(--bg, #0b1118);
+  border-radius: 10px;
+  outline: 1px solid var(--hair);
+  outline-offset: -1px;
+}
+
+/* Hero */
+.hero {
+  display: grid;
+  gap: 20px;
+  padding: 28px 0 32px;
+}
+
+.lede {
+  font-size: 17px;
+  margin-top: 6px;
+}
+
+.award {
+  font-size: 15px;
+  color: var(--ink-3);
+  margin-top: 4px;
+}
+
+/* Problem, method, result */
+.band {
+  display: grid;
+  gap: 28px;
+  padding: 28px 0 36px;
+  border-top: 1px solid var(--hair);
+}
+
+.band ol {
+  list-style: decimal;
+  padding-left: 20px;
+  color: var(--ink-2);
+}
+
+.band li + li {
+  margin-top: 8px;
+}
+
+/* One section per app step */
+.step {
+  display: grid;
+  gap: 12px;
+  padding: 32px 0;
+  border-top: 1px solid var(--hair);
+}
+
+.step p {
+  max-width: 60ch;
+}
+
+/* Team */
+.team-wrap {
+  padding: 32px 0;
+  border-top: 1px solid var(--hair);
+}
+
+.team {
+  display: grid;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.person {
+  background: var(--wash);
+  border-radius: 12px;
+  padding: 8px 16px 16px;
+}
+
+.person h3 a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+}
+
+.person h3 a:hover {
+  text-decoration: underline;
+}
+
+.person .role {
+  color: var(--ink-3);
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
+/* Built with, data */
+.foot {
+  display: grid;
+  gap: 24px;
+  padding: 24px 0 48px;
+  border-top: 1px solid var(--hair);
+}
+
+.facts div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 0;
+  border-top: 1px solid var(--hair);
+}
+
+.facts div:first-child {
+  border-top: 0;
+}
+
+.facts dt {
+  color: var(--ink-3);
+  font-size: 15px;
+}
+
+.facts dd {
+  text-align: right;
+}
+
+@media (min-width: 768px) {
+  .wrap {
+    padding: 0 32px;
+  }
+
+  .band {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px;
+    padding: 40px 0 48px;
+  }
+
+  .team {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .foot {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 56px;
+  }
+}
+
+@media (min-width: 1080px) {
+  .hero {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    align-items: center;
+    gap: 48px;
+    padding: 56px 0;
+  }
+
+  .step {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: 48px;
+    align-items: start;
+  }
+}

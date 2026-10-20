@@ -1,0 +1,50 @@
+{
+  "hero-desktop": {
+    "width": 1540,
+    "height": 1066
+  },
+  "hero-phone": {
+    "width": 780,
+    "height": 985
+  },
+  "upload-desktop": {
+    "width": 1296,
+    "height": 730
+  },
+  "upload-phone": {
+    "width": 780,
+    "height": 768
+  },
+  "snapshot-desktop": {
+    "width": 1282,
+    "height": 598
+  },
+  "snapshot-phone": {
+    "width": 780,
+    "height": 682
+  },
+  "plan-desktop": {
+    "width": 2832,
+    "height": 1420
+  },
+  "plan-phone": {
+    "width": 780,
+    "height": 1504
+  },
+  "sheet-desktop": {
+    "width": 860,
+    "height": 856
+  },
+  "sheet-phone": {
+    "width": 780,
+    "height": 856
+  },
+  "report-desktop": {
+    "width": 1856,
+    "height": 1152
+  },
+  "report-phone": {
+    "width": 780,
+    "height": 1860
+  }
+}
