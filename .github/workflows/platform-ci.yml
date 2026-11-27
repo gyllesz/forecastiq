@@ -67,14 +67,21 @@ jobs:
         working-directory: platform
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-      # Builds both images, starts them, waits for their health checks, then calls them.
-      # This is the check that would have caught an import missing from the engine image.
+      # Builds both images, starts them with a shared key set (as on Azure), waits for their
+      # health checks, then calls them. It would have caught an import missing from the engine image.
       - run: docker compose up --build --wait --wait-timeout 300
+        env:
+          ENGINE_SHARED_KEY: smoke-test-key-not-a-secret
       - run: |
           curl --fail --silent http://127.0.0.1:8410/healthz
           curl --fail --silent http://127.0.0.1:8410/ready
           curl --fail --silent http://127.0.0.1:3410/healthz
           curl --fail --silent http://127.0.0.1:3410/engine/health
+          # The engine refuses calls without the key, and the web proxy still gets through with it.
+          test "$(curl --silent --output /dev/null --write-out '%{http_code}' http://127.0.0.1:8410/health)" = "401"
+          test "$(curl --silent --output /dev/null --write-out '%{http_code}' http://127.0.0.1:8410/metrics)" = "401"
+          curl --fail --silent --header 'X-Engine-Key: smoke-test-key-not-a-secret' http://127.0.0.1:8410/health
+          curl --fail --silent --request POST --header 'Content-Type: application/json' --data '{"frequency":"monthly","brands":["BRAND-A"]}' http://127.0.0.1:3410/engine/datasets/lilly
           # The proxy must refuse what the UI never calls.
           test "$(curl --silent --output /dev/null --write-out '%{http_code}' http://127.0.0.1:3410/engine/metrics)" = "404"
       - if: failure()

@@ -4,6 +4,9 @@ services:
   engine:
     build: ./engine
     image: forecastiq-engine:local
+    environment:
+      # Empty (the default) means no key check. Set ENGINE_SHARED_KEY to try the Azure setup locally.
+      ENGINE_SHARED_KEY: ${ENGINE_SHARED_KEY:-}
     ports:
       - "127.0.0.1:8410:8000"
     healthcheck:
@@ -20,6 +23,7 @@ services:
     environment:
       ENGINE_URL: http://engine:8000
       ENGINE_ALLOW_REMOTE: "1"
+      ENGINE_SHARED_KEY: ${ENGINE_SHARED_KEY:-}
     depends_on:
       engine:
         condition: service_healthy
