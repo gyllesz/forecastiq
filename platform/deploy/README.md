@@ -19,9 +19,12 @@ flowchart LR
     GA[GitHub Actions<br/>test, scan, build] --> GHCR[(GHCR images)]
   end
   subgraph az[Azure]
-    TF[Terraform] --> CAE["Container Apps: one app<br/>web public, engine sidecar"]
+    TF[Terraform] --> CAW["Container App web<br/>public"]
+    TF --> CAE["Container App engine<br/>needs shared key"]
+    CAW -->|X-Engine-Key| CAE
   end
   GA -->|manual approval| TF
+  GHCR -->|image pull| CAW
   GHCR -->|image pull| CAE
 ```
 
@@ -99,11 +102,11 @@ Nothing has been created in Azure from this repo yet. `az login` and the first `
 
 ## What the engine exposes, and what the public can reach
 
-The engine is the hackathon's forecast-bench, trimmed to its source and a few tests, reading three invented workbooks from `FORECASTIQ_DATA_DIR` (default `engine/data/`). It has no authentication. Added: `GET /healthz` (liveness), `GET /ready` (workbooks present), `GET /metrics` (Prometheus).
+The engine is the hackathon's forecast-bench, trimmed to its source and a few tests, reading three invented workbooks from `FORECASTIQ_DATA_DIR` (default `engine/data/`). It has no user login. Its only built-in protection is the optional shared-key check below (`ENGINE_SHARED_KEY`): off in compose and kind, where the engine is not publicly reachable, and on in the Azure deployment, where it is. Added: `GET /healthz` (liveness), `GET /ready` (workbooks present), `GET /metrics` (Prometheus).
 
-The public web app proxies the UI's calls to the engine at `/engine/...`. That proxy is the engine's only gate: `lib/engine-policy.ts` lists the exact method and path pairs the UI uses and answers 404 to everything else (`/metrics`, `/healthz`, `/ready`, `/llm/*`, docs, run export, commentary, deleting runs). It caps request bodies at 20 MB, and `/engine/health` returns only `{"status":"ok"}`. A non-loopback `ENGINE_URL` is accepted only when `ENGINE_ALLOW_REMOTE=1`.
+The public web app proxies the UI's calls to the engine at `/engine/...`. On compose and kind that proxy is the engine's only gate (the engine has no public address there); on Azure the shared key is a second one: `lib/engine-policy.ts` lists the exact method and path pairs the UI uses and answers 404 to everything else (`/metrics`, `/healthz`, `/ready`, `/llm/*`, docs, run export, commentary, deleting runs). It caps request bodies at 20 MB, and `/engine/health` returns only `{"status":"ok"}`. A non-loopback `ENGINE_URL` is accepted only when `ENGINE_ALLOW_REMOTE=1`.
 
-Rate limiting: the kind Ingress limits each client IP (30 requests a second, burst 5x, 20 connections). Azure Container Apps has no per-IP rate limit of its own; that needs Azure Front Door or Application Gateway with a WAF in front, which is not part of this demo and costs money. On Azure the demo is therefore protected by the allowlist and body cap only.
+Rate limiting: the kind Ingress limits each client IP (30 requests a second, burst 5x, 20 connections). Azure Container Apps has no per-IP rate limit of its own; that needs Azure Front Door or Application Gateway with a WAF in front, which is not part of this demo and costs money. On Azure the engine is protected by the shared key, and the web app by the allowlist and body cap.
 
 ## 1. Docker Compose
 
@@ -197,15 +200,25 @@ terraform output web_url
 
 Push the repo and let CI publish the images to GHCR first, and make the two packages public (GitHub, Packages, Package settings): the apps cannot start without images, and a public package means no registry token has to be stored (a token given to Terraform lands in the state file).
 
-What it creates: a resource group, a Log Analytics workspace, a Container Apps environment and one public Container App with two containers that share a network: the web app (0.25 vCPU, 0.5 GiB) and the engine as a sidecar (0.75 vCPU, 1.5 GiB), 1.0 vCPU and 2.0 GiB together, at most one replica. The web app calls the engine at `http://127.0.0.1:8000` and the engine has no ingress, so nothing outside the replica can reach it. A separate internal engine app was tried and does not work on this subscription: the student subscription gets an "express" Container Apps environment, which gave no usable internal address for the engine and refuses plain HTTP between apps (`ExpressAllowInsecureNotSupported`). A forecast run uses up to about 1.3 GiB, so keep the engine at 1.5 GiB or more.
+What it creates: a resource group, a Log Analytics workspace, a Container Apps environment, a random shared key, and two Container Apps: the web app (public, up to 2 replicas, 0.25 vCPU, 0.5 GiB) and the engine (0.75 vCPU, 1.5 GiB, at most one replica). A forecast run uses up to about 1.3 GiB, so keep the engine at 1.5 GiB or more.
+
+**Why the engine is public, and what protects it.** The student subscription only gets an Azure Container Apps "Express" environment (a second environment fails with `MaxNumberOfRegionalExpressEnvironmentsInSubExceeded`). In an Express environment an app cannot be made private: there is no working internal address between apps (the `.internal.` name does not resolve), plain HTTP between apps is refused (`ExpressAllowInsecureNotSupported`), and sidecar containers are refused (`ExpressSidecarContainersNotSupported`). So the engine has a public address, and three layers stand in front of it:
+
+1. **Shared key.** Terraform generates a 48 character random key and gives it to both apps as a Container Apps secret (referenced by the `ENGINE_SHARED_KEY` environment variable, never a plain value). The engine answers 401 to every request without the matching `X-Engine-Key` header (compared in constant time). Only `GET /healthz` and `GET /ready` are open, because container probes call the container directly and carry no header; they return a status only. `/metrics`, the API docs and every API route need the key. If `ENGINE_SHARED_KEY` is unset the check is off, which is why compose, kind and the tests are unchanged.
+2. **The web app adds the key on the server** and never sends it to the browser. It also forwards only the calls the UI makes (allowlist) and caps request bodies.
+3. **Rate limiting is not available** for Container Apps without Front Door or Application Gateway with a WAF (not part of this demo). So someone can still send junk requests to the engine's public address and get 401s; they cannot read or run anything.
+
+The key is also stored in the Terraform state file, so the state must stay private: local and git-ignored, or a private remote backend. To rotate it, run `terraform apply -replace=random_password.engine_key`; both apps restart with the new key.
+
+Trade-off against a private network: a key is one shared secret over HTTPS. If it leaks, whoever has it can use the engine until you rotate it, and there is no network boundary behind it. A private network or an internal-only app (on a non-Express environment or AKS) removes that exposure, but this subscription cannot create one.
 
 **Region.** The Azure for Students policy forbids the Australian regions. The allowed ones on this subscription are `newzealandnorth` (used), `eastasia`, `indonesiacentral`, `malaysiawest` and `koreacentral`. `location` defaults to `newzealandnorth`.
 
 ### Cost
 
 - Container Apps has a monthly free grant of 180,000 vCPU-seconds, 360,000 GiB-seconds and 2 million requests per subscription ([billing](https://learn.microsoft.com/en-us/azure/container-apps/billing)). Whether that grant is applied to Azure for Students credit is not confirmed; assume it may not be.
-- Default (`demo_mode = false`): the app scales to zero, so there is no usage charge when idle. Cost of that: the first visit waits for a cold start, and the engine keeps runs and datasets on its own disk, so after a scale-down or restart they are gone and the app asks you to upload again.
-- `demo_mode = true` keeps the one replica (web plus engine) running. It is billed at a reduced idle rate when it is not serving requests. My estimate: 1.0 vCPU and 2.0 GiB for a 30-day month is about 2.6 million vCPU-seconds and 5.3 million GiB-seconds. At the published rates I remember (idle US$0.000003 per vCPU-second, US$0.000003 per GiB-second; the pricing page did not show rates to me, so check the [calculator](https://azure.microsoft.com/pricing/calculator/?service=container-apps)), that is about US$22 to US$24 a month with or without the free grant. Turn it on for a demo and off afterwards.
+- Default (`demo_mode = false`): both apps scale to zero, so there is no usage charge when idle. Cost of that: the first visit waits for a cold start, and the engine keeps runs and datasets on its own disk, so after a scale-down or restart they are gone and the app asks you to upload again.
+- `demo_mode = true` keeps one engine replica running. It is billed at a reduced idle rate when it is not serving requests. My estimate: 0.75 vCPU and 1.5 GiB for a 30-day month is about 2.0 million vCPU-seconds and 3.9 million GiB-seconds. At the published rates I remember (idle US$0.000003 per vCPU-second, US$0.000003 per GiB-second; the pricing page did not show rates to me, so check the [calculator](https://azure.microsoft.com/pricing/calculator/?service=container-apps)), that is about US$16 to US$18 a month with or without the free grant. Turn it on for a demo and off afterwards.
 
 ### Budget alerts
 

@@ -38,9 +38,12 @@ flowchart LR
     GA[GitHub Actions<br/>test, scan, build] --> GHCR[(GHCR images)]
   end
   subgraph az[Azure]
-    TF[Terraform] --> CAE["Container Apps: one app<br/>web public, engine sidecar"]
+    TF[Terraform] --> CAW["Container App web<br/>public"]
+    TF --> CAE["Container App engine<br/>needs shared key"]
+    CAW -->|X-Engine-Key| CAE
   end
   GA -->|manual approval| TF
+  GHCR -->|image pull| CAW
   GHCR -->|image pull| CAE
 ```
 
