@@ -192,7 +192,8 @@ jobs:
   deploy:
     name: deploy (manual approval)
     needs: [images, terraform]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    # Skipped, not failed, until the Azure sign-in variables are set: the laptop is the deploy path until then.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.AZURE_CLIENT_ID != ''
     runs-on: ubuntu-latest
     # The "production" environment has required reviewers (Settings, Environments).
     # The job waits there until a reviewer approves it.
