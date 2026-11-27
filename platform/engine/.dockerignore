@@ -1,0 +1,10 @@
+tests
+results
+.cache
+models
+__pycache__
+**/__pycache__
+.pytest_cache
+.ruff_cache
+.venv
+requirements-dev.txt

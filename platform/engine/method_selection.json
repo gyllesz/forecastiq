@@ -1,0 +1,36 @@
+{
+  "_note": "Measured on the synthetic workbooks only, by tools/derive_method_selection.py.",
+  "default": {
+    "order_method": {
+      "id": "theta",
+      "name": "Level and trend blend",
+      "sentence": "Blends the long-run trend with the recent level of orders.",
+      "error": 19.822,
+      "baseline_error": 24.242,
+      "baseline": "3-month average",
+      "evidence": "tools/derive_method_selection.py (synthetic workbooks, January to June 2025 backtest)"
+    },
+    "split_method": {
+      "id": "sf_mstl",
+      "name": "Seasonal trend split",
+      "sentence": "Separates the yearly pattern from the trend and projects both.",
+      "error": 16.397,
+      "baseline_error": 18.665,
+      "baseline": "equal split",
+      "evidence": "tools/derive_method_selection.py (synthetic workbooks, July 2024 to June 2025 split test)"
+    }
+  },
+  "weekly": {
+    "default": {
+      "order_method": {
+        "id": "seasonal_naive",
+        "name": "Same week last year",
+        "sentence": "Repeats what was ordered in the same week last year.",
+        "error": 21.887,
+        "baseline_error": 37.086,
+        "baseline": "4-week weighted average",
+        "evidence": "tools/derive_method_selection.py (synthetic workbooks, January to June 2025 backtest)"
+      }
+    }
+  }
+}
