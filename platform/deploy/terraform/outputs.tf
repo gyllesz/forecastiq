@@ -3,8 +3,8 @@ output "web_url" {
   value       = "https://${azurerm_container_app.web.ingress[0].fqdn}"
 }
 
-output "engine_internal_fqdn" {
-  description = "Engine address, reachable only inside the Container Apps environment."
+output "engine_fqdn" {
+  description = "Engine address. It is public on Express environments, but every request needs the shared key, so a browser or curl without it gets 401."
   value       = azurerm_container_app.engine.ingress[0].fqdn
 }
 

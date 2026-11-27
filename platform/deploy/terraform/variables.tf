@@ -45,13 +45,13 @@ variable "enable_log_analytics" {
 }
 
 variable "engine_cpu" {
-  description = "Engine vCPU. Web plus engine must add up to a size Container Apps allows: 0.25 + 0.75 = 1.0 vCPU with 0.5Gi + 1.5Gi = 2.0Gi. Measured: a full all-brand forecast peaks near 1.3 GiB, so do not go below 1.5Gi."
+  description = "Engine vCPU. 0.75 vCPU with 1.5Gi is a valid Container Apps pair. Measured: a full all-brand forecast peaks near 1.3 GiB, so do not go below 1.5Gi."
   type        = number
   default     = 0.75
 }
 
 variable "demo_mode" {
-  description = "true keeps the one replica (web plus engine sidecar, 1.0 vCPU and 2.0 GiB) running: no cold start, and runs survive between clicks, at roughly US$22 to US$24 a month; false scales it to zero. Turn it on for a demo, off afterwards. Either way a restart or scale-down loses runs, because they live on the replica's disk."
+  description = "true keeps one engine replica (0.75 vCPU, 1.5 GiB) running: no cold start, and runs survive between clicks, at roughly US$16 to US$18 a month; false scales it to zero. The web app always scales to zero. Turn it on for a demo, off afterwards. Either way a restart or scale-down loses runs, because they live on the replica's disk."
   type        = bool
   default     = false
 }

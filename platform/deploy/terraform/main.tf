@@ -4,6 +4,15 @@ locals {
   use_registry_token = nonsensitive(var.ghcr_token != null)
 }
 
+# Shared secret between the web app and the engine (header X-Engine-Key). It is generated here,
+# held as a Container Apps secret on both apps, and never written into an environment value.
+# It is also stored in the Terraform state file, which must stay private (local and git-ignored,
+# or a private remote backend).
+resource "random_password" "engine_key" {
+  length  = 48
+  special = false
+}
+
 resource "azurerm_resource_group" "main" {
   name     = "rg-${var.name_prefix}"
   location = var.location
@@ -29,7 +38,10 @@ resource "azurerm_container_app_environment" "main" {
   tags                       = var.tags
 }
 
-# Engine: internal only. Nothing outside the environment can reach it.
+# Engine. The student subscription only gets an "express" Container Apps environment, where an
+# app cannot be made private (no internal address between apps, no sidecars, no plain HTTP).
+# So the engine has a public address and refuses every request without the shared key; the web
+# app adds the key on the server side. Max 1 replica: a forecast run lives on that replica's disk.
 resource "azurerm_container_app" "engine" {
   name                         = "ca-${var.name_prefix}-engine"
   resource_group_name          = azurerm_resource_group.main.name
@@ -54,8 +66,13 @@ resource "azurerm_container_app" "engine" {
     }
   }
 
+  secret {
+    name  = "engine-key"
+    value = random_password.engine_key.result
+  }
+
   ingress {
-    external_enabled = false
+    external_enabled = true
     target_port      = 8000
     transport        = "http"
     traffic_weight {
@@ -77,6 +94,11 @@ resource "azurerm_container_app" "engine" {
       cpu    = var.engine_cpu
       memory = var.engine_memory
 
+      env {
+        name        = "ENGINE_SHARED_KEY"
+        secret_name = "engine-key"
+      }
+
       liveness_probe {
         transport = "HTTP"
         path      = "/healthz"
@@ -87,7 +109,7 @@ resource "azurerm_container_app" "engine" {
         path      = "/ready"
         port      = 8000
       }
-      # Python needs a while to import pandas and statsforecast at 0.5 vCPU: allow 5 s x 12 = 60 s.
+      # Measured start at this size: 4 s. This allows 5 s x 12 = 60 s.
       startup_probe {
         transport               = "HTTP"
         path                    = "/healthz"
@@ -104,7 +126,7 @@ resource "azurerm_container_app" "engine" {
   }
 }
 
-# Web: public. It proxies to the engine over the environment's internal address.
+# Web: public. It proxies the UI's calls to the engine (allowlisted paths only) and adds the key.
 resource "azurerm_container_app" "web" {
   name                         = "ca-${var.name_prefix}-web"
   resource_group_name          = azurerm_resource_group.main.name
@@ -127,6 +149,11 @@ resource "azurerm_container_app" "web" {
       username             = var.ghcr_username
       password_secret_name = "ghcr-token"
     }
+  }
+
+  secret {
+    name  = "engine-key"
+    value = random_password.engine_key.result
   }
 
   ingress {
@@ -156,6 +183,10 @@ resource "azurerm_container_app" "web" {
       env {
         name  = "ENGINE_ALLOW_REMOTE"
         value = "1"
+      }
+      env {
+        name        = "ENGINE_SHARED_KEY"
+        secret_name = "engine-key"
       }
 
       liveness_probe {

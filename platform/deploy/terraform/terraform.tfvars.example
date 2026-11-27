@@ -8,7 +8,7 @@ location        = "newzealandnorth" # student policy forbids Australian regions;
 engine_image = "ghcr.io/OWNER/forecastiq-engine:main"
 web_image    = "ghcr.io/OWNER/forecastiq-web:main"
 
-demo_mode  = false # true during a demo: the one replica always on, about US$22 to US$24 a month
+demo_mode  = false # true during a demo: one engine replica always on, about US$16 to US$18 a month
 enable_aks = false # see the warning in variables.tf before turning this on
 
 # Budget emails at US$20 and US$50 of spend in a month (20% and 50% of budget_amount).
