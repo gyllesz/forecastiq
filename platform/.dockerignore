@@ -1,0 +1,12 @@
+node_modules
+.next
+test-results
+playwright-report
+tsconfig.tsbuildinfo
+engine
+deploy
+docs
+.github
+.env*
+*.md
+!README.md

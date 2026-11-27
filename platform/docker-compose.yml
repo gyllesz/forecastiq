@@ -1,0 +1,25 @@
+# Runs the whole app locally: docker compose up --build
+# Web on http://127.0.0.1:3410, engine on http://127.0.0.1:8410. Both read only invented data.
+services:
+  engine:
+    build: ./engine
+    image: forecastiq-engine:local
+    ports:
+      - "127.0.0.1:8410:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=2).status == 200 else 1)"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 20s
+  web:
+    build: .
+    image: forecastiq-web:local
+    ports:
+      - "127.0.0.1:3410:3000"
+    environment:
+      ENGINE_URL: http://engine:8000
+      ENGINE_ALLOW_REMOTE: "1"
+    depends_on:
+      engine:
+        condition: service_healthy

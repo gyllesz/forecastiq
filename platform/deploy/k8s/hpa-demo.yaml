@@ -1,0 +1,27 @@
+# DEMO ONLY, not part of the default deploy (kustomization.yaml does not list it).
+# It shows how an autoscaler reacts to CPU load. It does NOT make the engine scale usefully:
+# run results live on the disk of the pod that started the run, and all traffic arrives from
+# the web pod, so extra engine pods get little or none of it and a scale-down deletes runs.
+# Apply on purpose:  kubectl apply -f deploy/k8s/hpa-demo.yaml
+# Remove afterwards: kubectl delete -f deploy/k8s/hpa-demo.yaml && kubectl apply -k deploy/k8s
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: engine
+  namespace: forecastiq
+  labels: {purpose: demo-only}
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: engine
+  minReplicas: 1
+  maxReplicas: 3
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target: {type: Utilization, averageUtilization: 70}
+  behavior:
+    scaleDown:
+      stabilizationWindowSeconds: 120

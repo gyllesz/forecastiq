@@ -1,0 +1,17 @@
+# Copy to terraform.tfvars (git-ignored) and fill in your own values. Never commit real
+# values, and never put tokens in this example file.
+subscription_id = "00000000-0000-0000-0000-000000000000" # az account show --query id -o tsv
+location        = "australiaeast"                         # must be a region your subscription allows
+
+# Replace OWNER with the GitHub user or organisation that owns the repo (lower case).
+# Make the two packages public so no registry token (and no token in state) is needed.
+engine_image = "ghcr.io/OWNER/forecastiq-engine:main"
+web_image    = "ghcr.io/OWNER/forecastiq-web:main"
+
+demo_mode  = false # true during a demo: one engine replica always on, about US$10 to US$12 a month
+enable_aks = false # see the warning in variables.tf before turning this on
+
+# Budget emails at US$20 and US$50 of spend in a month (20% and 50% of budget_amount).
+enable_budget       = true
+budget_amount       = 100
+budget_alert_emails = ["you@example.com"]

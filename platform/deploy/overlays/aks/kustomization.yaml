@@ -1,0 +1,18 @@
+# For the short AKS demo: same manifests, but images come from GitHub Container Registry
+# (the cluster cannot see images loaded into kind). Replace OWNER, and the tag if needed:
+#   az aks get-credentials --resource-group rg-forecastiq --name aks-forecastiq
+#   kubectl apply -k deploy/overlays/aks
+# The AKS demo has no ingress controller installed: reach the web app with
+#   kubectl -n forecastiq port-forward svc/web 3410:3000
+# The packages must be public (or add an imagePullSecret).
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../k8s
+images:
+  - name: forecastiq-engine
+    newName: ghcr.io/OWNER/forecastiq-engine
+    newTag: main
+  - name: forecastiq-web
+    newName: ghcr.io/OWNER/forecastiq-web
+    newTag: main

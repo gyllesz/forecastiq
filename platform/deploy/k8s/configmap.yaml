@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: forecastiq-config
+  namespace: forecastiq
+data:
+  # The web pod reaches the engine by its Service name. ENGINE_ALLOW_REMOTE lifts the
+  # "loopback only" check in the web proxy; the engine Service is not exposed by the Ingress.
+  ENGINE_URL: "http://engine:8000"
+  ENGINE_ALLOW_REMOTE: "1"
+  FORECASTIQ_DATA_DIR: "/app/data"

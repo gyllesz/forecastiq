@@ -1,0 +1,82 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: engine
+  namespace: forecastiq
+  labels: {app: engine}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: engine}
+  template:
+    metadata:
+      labels: {app: engine}
+      annotations:
+        # Prometheus finds pods through these (see monitoring/prometheus.yaml).
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8000"
+        prometheus.io/path: "/metrics"
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: engine
+          image: forecastiq-engine:local
+          imagePullPolicy: IfNotPresent
+          ports:
+            - {name: http, containerPort: 8000}
+          envFrom:
+            - configMapRef: {name: forecastiq-config}
+          resources:
+            requests: {cpu: 250m, memory: 512Mi}
+            limits: {cpu: "1", memory: 1536Mi}
+          # Startup gives Python up to 60 s to import before liveness starts counting.
+          startupProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 2
+            failureThreshold: 30
+          # Liveness: the process answers. Restart it if it hangs.
+          livenessProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
+          # Readiness: the workbooks are present. Take the pod out of the Service if not.
+          readinessProbe:
+            httpGet: {path: /ready, port: http}
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 3
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          volumeMounts:
+            - {name: results, mountPath: /app/results}
+            - {name: cache, mountPath: /app/.cache}
+            - {name: models, mountPath: /app/models}
+      volumes:
+        - {name: results, emptyDir: {}}
+        - {name: cache, emptyDir: {}}
+        - {name: models, emptyDir: {}}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: engine
+  namespace: forecastiq
+  labels: {app: engine}
+spec:
+  selector: {app: engine}
+  ports:
+    - {name: http, port: 8000, targetPort: http}
+  # Stopgap only. A forecast run lives on the disk of the pod that started it, so a second
+  # engine pod cannot answer for it. Affinity pins one client IP to one pod, but every request
+  # comes from the web pod(s), so it does not spread load, and with two web pods a run can still
+  # be looked up on the wrong engine pod. The engine stays at one replica (see hpa-demo.yaml and
+  # LEARNING.md); the real fix is shared storage for runs.
+  sessionAffinity: ClientIP
+  sessionAffinityConfig:
+    clientIP: {timeoutSeconds: 3600}

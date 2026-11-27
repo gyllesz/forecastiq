@@ -1,0 +1,17 @@
+# Local cluster for the demo: one node, with host port 8480 forwarded to the ingress controller.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: forecastiq
+nodes:
+  - role: control-plane
+    kubeadmConfigPatches:
+      - |
+        kind: InitConfiguration
+        nodeRegistration:
+          kubeletExtraArgs:
+            node-labels: "ingress-ready=true"
+    extraPortMappings:
+      - containerPort: 80
+        hostPort: 8480
+        listenAddress: "127.0.0.1"
+        protocol: TCP

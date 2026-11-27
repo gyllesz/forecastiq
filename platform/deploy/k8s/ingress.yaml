@@ -1,0 +1,29 @@
+# Only the web app is public, and the engine Service has no Ingress. The web app's own proxy
+# (/engine/...) forwards only the calls the UI makes (see lib/engine-policy.ts); everything else
+# answers 404. The proxy is the engine's only gate: the engine itself has no authentication.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: forecastiq
+  namespace: forecastiq
+  annotations:
+    # A forecast request can take a while; match the web proxy's 170 s timeout.
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "180"
+    # Matches MAX_BODY_BYTES in the proxy (nginx's own default is 1 MB, too small for uploads).
+    nginx.ingress.kubernetes.io/proxy-body-size: "20m"
+    # Per client IP: 30 requests a second, with bursts up to 5 times that (the page fires many
+    # calls at once). The local cluster serves plain HTTP; real TLS comes from the cloud front door.
+    nginx.ingress.kubernetes.io/limit-rps: "30"
+    nginx.ingress.kubernetes.io/limit-burst-multiplier: "5"
+    nginx.ingress.kubernetes.io/limit-connections: "20"
+spec:
+  ingressClassName: nginx
+  rules:
+    - http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: web
+                port: {name: http}
