@@ -1,3 +1,9 @@
+locals {
+  # Whether a token was given is not secret, only its value is. A condition built from a
+  # sensitive variable is itself sensitive, and for_each refuses sensitive values.
+  use_registry_token = nonsensitive(var.ghcr_token != null)
+}
+
 resource "azurerm_resource_group" "main" {
   name     = "rg-${var.name_prefix}"
   location = var.location
@@ -32,7 +38,7 @@ resource "azurerm_container_app" "engine" {
   tags                         = var.tags
 
   dynamic "secret" {
-    for_each = var.ghcr_token == null ? [] : [1]
+    for_each = local.use_registry_token ? [1] : []
     content {
       name  = "ghcr-token"
       value = var.ghcr_token
@@ -40,7 +46,7 @@ resource "azurerm_container_app" "engine" {
   }
 
   dynamic "registry" {
-    for_each = var.ghcr_token == null ? [] : [1]
+    for_each = local.use_registry_token ? [1] : []
     content {
       server               = "ghcr.io"
       username             = var.ghcr_username
@@ -107,7 +113,7 @@ resource "azurerm_container_app" "web" {
   tags                         = var.tags
 
   dynamic "secret" {
-    for_each = var.ghcr_token == null ? [] : [1]
+    for_each = local.use_registry_token ? [1] : []
     content {
       name  = "ghcr-token"
       value = var.ghcr_token
@@ -115,7 +121,7 @@ resource "azurerm_container_app" "web" {
   }
 
   dynamic "registry" {
-    for_each = var.ghcr_token == null ? [] : [1]
+    for_each = local.use_registry_token ? [1] : []
     content {
       server               = "ghcr.io"
       username             = var.ghcr_username
