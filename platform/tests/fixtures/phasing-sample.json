@@ -1,0 +1,135 @@
+{
+ "run_id": "r",
+ "frequency": "monthly",
+ "assumptions": [],
+ "notices": [],
+ "products": [
+  {
+   "product": "BRAND-A",
+   "model": "flow_damped",
+   "annual_total": 100,
+   "months": [
+    {
+     "date": "2026-01-01",
+     "forecast": 8837,
+     "percent": 8.23,
+     "amount": 8.23,
+     "flat_percent": 8.333333333333334,
+     "flat_amount": 8.333333333333334,
+     "historical_percent": null,
+     "historical_amount": null
+    },
+    {
+     "date": "2026-02-01",
+     "forecast": 9030,
+     "percent": 8.41,
+     "amount": 8.41,
+     "flat_percent": 8.333333333333334,
+     "flat_amount": 8.333333333333334,
+     "historical_percent": null,
+     "historical_amount": null
+    },
+    {
+     "date": "2026-03-01",
+     "forecast": 8945,
+     "percent": 8.33,
+     "amount": 8.33,
+     "flat_percent": 8.333333333333334,
+     "flat_amount": 8.333333333333334,
+     "historical_percent": null,
+     "historical_amount": null
+    },
+    {
+     "date": "2026-04-01",
+     "forecast": 8966,
+     "percent": 8.35,
+     "amount": 8.35,
+     "flat_percent": 8.333333333333334,
+     "flat_amount": 8.333333333333334,
+     "historical_percent": null,
+     "historical_amount": null
+    },
+    {
+     "date": "2026-05-01",
+     "forecast": 8912,
+     "percent": 8.3,
+     "amount": 8.3,
+     "flat_percent": 8.333333333333334,
+     "flat_amount": 8.333333333333334,
+     "historical_percent": null,
+     "historical_amount": null
+    },
+    {
+     "date": "2026-06-01",
+     "forecast": 8998,
+     "percent": 8.38,
+     "amount": 8.38,
+     "flat_percent": 8.333333333333334,
+     "flat_amount": 8.333333333333334,
+     "historical_percent": null,
+     "historical_amount": null
+    },
+    {
+     "date": "2026-07-01",
+     "forecast": 8934,
+     "percent": 8.32,
+     "amount": 8.32,
+     "flat_percent": 8.333333333333334,
+     "flat_amount": 8.333333333333334,
+     "historical_percent": null,
+     "historical_amount": null
+    },
+    {
+     "date": "2026-08-01",
+     "forecast": 8977,
+     "percent": 8.36,
+     "amount": 8.36,
+     "flat_percent": 8.333333333333334,
+     "flat_amount": 8.333333333333334,
+     "historical_percent": null,
+     "historical_amount": null
+    },
+    {
+     "date": "2026-09-01",
+     "forecast": 8902,
+     "percent": 8.29,
+     "amount": 8.29,
+     "flat_percent": 8.333333333333334,
+     "flat_amount": 8.333333333333334,
+     "historical_percent": null,
+     "historical_amount": null
+    },
+    {
+     "date": "2026-10-01",
+     "forecast": 8955,
+     "percent": 8.34,
+     "amount": 8.34,
+     "flat_percent": 8.333333333333334,
+     "flat_amount": 8.333333333333334,
+     "historical_percent": null,
+     "historical_amount": null
+    },
+    {
+     "date": "2026-11-01",
+     "forecast": 8945,
+     "percent": 8.33,
+     "amount": 8.33,
+     "flat_percent": 8.333333333333334,
+     "flat_amount": 8.333333333333334,
+     "historical_percent": null,
+     "historical_amount": null
+    },
+    {
+     "date": "2026-12-01",
+     "forecast": 8977,
+     "percent": 8.36,
+     "amount": 8.36,
+     "flat_percent": 8.333333333333334,
+     "flat_amount": 8.333333333333334,
+     "historical_percent": null,
+     "historical_amount": null
+    }
+   ]
+  }
+ ]
+}

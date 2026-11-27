@@ -1,0 +1,334 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/*
+ * Approved design: the trimmed app of 20 Oct 2026 (forecastiq-listing/docs/trimmed-app-2026-10-20).
+ * Colours have one meaning each: orders blue, pharmacy sales amber, stock teal, attention coral,
+ * fine green, missing grey, factor violet. Primary buttons are ink, outside the palette.
+ */
+:root {
+  color-scheme: light;
+  --bg: #f4f6f8;
+  --panel: #ffffff;
+  --ink: #16202b;
+  --muted-ink: #5a6672;
+  --rule: #dce1e6;
+  /* Fills: buttons, inputs, hover rows. */
+  --sub: #e8edf2;
+  --orders: #26355f;
+  --pharm: #c9822a;
+  --stock: #1d7a6c;
+  --ok: #2e7d4f;
+  --flag: #b8322a;
+  --flag-bg: rgba(184, 50, 42, 0.08);
+  --fx: #6b3fc4;
+  --fx-bg: rgba(107, 63, 196, 0.08);
+  --top: #16202b;
+  --top-meta: #b8c3ce;
+  --down-bar: #5e1d16;
+  --chart-text: #3a424b;
+  --destructive: #c23b2b;
+  --font-display: "Archivo Variable", "Helvetica Neue", Arial, sans-serif;
+
+  /* shadcn/ui variables mapped onto the design */
+  --background: var(--bg);
+  --foreground: var(--ink);
+  --card: var(--panel);
+  --card-foreground: var(--ink);
+  --popover: var(--panel);
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--bg);
+  --secondary: var(--sub);
+  --secondary-foreground: var(--ink);
+  --muted: var(--sub);
+  --muted-foreground: var(--muted-ink);
+  --accent: var(--sub);
+  --accent-foreground: var(--ink);
+  --border: var(--rule);
+  --input: var(--sub);
+  --ring: var(--ink);
+  --radius: 0.375rem;
+}
+
+/* Colour meanings, one token each. Screens use these names, never the raw palette. */
+:root {
+  --series-orders: var(--orders);
+  --series-pharmacy: var(--pharm);
+  --series-stock: var(--stock);
+  --factor: var(--fx);
+  --factor-bg: var(--fx-bg);
+  --look: var(--flag);
+  --look-bg: var(--flag-bg);
+  --fine: var(--ok);
+  --missing: var(--muted-ink);
+}
+
+/* Dark theme (the approved mockup): follows the device setting. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f151c;
+    --panel: #18212b;
+    --ink: #e8edf2;
+    --muted-ink: #9aa6b3;
+    --rule: #2a3542;
+    --sub: #222c38;
+    --orders: #7f96d6;
+    --pharm: #e0a050;
+    --stock: #4fb59f;
+    --ok: #7cc896;
+    --flag: #f2836b;
+    --flag-bg: rgba(242, 131, 107, 0.12);
+    --fx: #c4a1ff;
+    --fx-bg: rgba(196, 161, 255, 0.12);
+    --top: #0a0f14;
+    --top-meta: #9aa6b3;
+    --down-bar: #c46a58;
+    --chart-text: #c9d2dc;
+    --destructive: #f07a6a;
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --font-sans: var(--font-display);
+  --font-heading: var(--font-display);
+  --color-ink: var(--ink);
+  --color-muted-ink: var(--muted-ink);
+  --color-rule: var(--rule);
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-sub: var(--sub);
+  --color-orders: var(--orders);
+  --color-pharm: var(--pharm);
+  --color-stock: var(--stock);
+  --color-series-orders: var(--series-orders);
+  --color-series-pharmacy: var(--series-pharmacy);
+  --color-series-stock: var(--series-stock);
+  --color-factor: var(--factor);
+  --color-factor-bg: var(--factor-bg);
+  --color-look: var(--look);
+  --color-look-bg: var(--look-bg);
+  --color-fine: var(--fine);
+  --color-missing: var(--missing);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --color-top: var(--top);
+  --color-top-meta: var(--top-meta);
+  --color-down-bar: var(--down-bar);
+  --color-top-fg: #e8edf2;
+  --color-top-cream: #f1e6d0;
+  /* One type ramp: 13, 15, 17, 21 px. */
+  --text-micro: 11px;
+  --text-xs: 13px;
+  --text-sm: 13px;
+  --text-title: 17px;
+  --text-display: 21px;
+  --text-figure: 28px;
+  --container-report: 920px;
+  --breakpoint-desk: 56.25rem;
+  --container-sheet: 420px;
+  --text-small: 13px;
+  --text-lead: 15px;
+  --radius-xs: 2px;
+  --radius-sm: 3px;
+  --radius-md: 5px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font: 15px/1.45 var(--font-display);
+    -webkit-font-smoothing: antialiased;
+    font-variant-numeric: tabular-nums;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+  /* Keyboard focus in ink: blue means orders, violet means a factor. */
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+  header :focus-visible {
+    outline-color: #ffffff;
+  }
+  summary {
+    cursor: pointer;
+  }
+  svg text {
+    font-family: var(--font-display);
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--muted-ink);
+    opacity: 1;
+  }
+}
+
+@layer components {
+  .heading {
+    font-size: 15px;
+    font-weight: 650;
+    color: var(--ink);
+  }
+  /* The step's key fact in one sentence: Snapshot and Report. */
+  .say {
+    font-size: 17px;
+    line-height: 1.35;
+    font-weight: 650;
+    text-wrap: pretty;
+  }
+  @media (min-width: 900px) {
+    .say {
+      font-size: 21px;
+    }
+  }
+  /* One input style: a filled box, ink text, no border, ink focus ring. */
+  .field-box {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    border-radius: 5px;
+    background: var(--sub);
+    color: var(--ink);
+    font: 15px var(--font-display);
+    padding: 0 10px;
+    width: 100%;
+    border: 0;
+  }
+  .field-box:focus-visible,
+  .field-box:focus-within {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+  textarea.field-box {
+    min-height: 64px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    resize: vertical;
+  }
+  select.field-box {
+    appearance: none;
+    padding-right: 30px;
+    background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%), linear-gradient(135deg, var(--ink) 50%, transparent 50%);
+    background-position: calc(100% - 15px) 50%, calc(100% - 10px) 50%;
+    background-size: 5px 5px;
+    background-repeat: no-repeat;
+  }
+  /* Two-column layouts from 900 px: the main panel and its side panel. */
+  @media (min-width: 900px) {
+    .cols-snapshot {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    }
+    .cols-plan {
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    }
+    .cols-sheet {
+      grid-template-columns: minmax(0, 1fr) 420px;
+    }
+  }
+  /* An inline link whose own box reaches 44 px; the negative margin keeps the lines together. */
+  .hit {
+    display: inline-block;
+    padding: 14px 0;
+    margin: -14px 0;
+    min-width: 44px;
+  }
+  /* Label and value pairs on Report: continuous row lines. */
+  .kv {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    font-size: 13px;
+  }
+  .kv dt,
+  .kv dd {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .kv dd {
+    padding-left: 12px;
+    text-align: right;
+  }
+  .tbl {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 13px;
+  }
+  .tbl th {
+    font-size: 13px;
+    color: var(--muted-ink);
+    font-weight: 600;
+    text-align: right;
+    padding: 8px 6px;
+    border-bottom: 1px solid var(--rule);
+    white-space: nowrap;
+  }
+  .tbl td {
+    padding: 9px 6px;
+    border-bottom: 1px solid var(--rule);
+    text-align: right;
+    white-space: nowrap;
+  }
+  .tbl th:first-child,
+  .tbl td:first-child {
+    text-align: left;
+  }
+  .tbl tr.total td {
+    font-weight: 700;
+    border-bottom: 0;
+  }
+  @media (max-width: 599px) {
+    .tbl th,
+    .tbl td {
+      padding-left: 4px;
+      padding-right: 4px;
+    }
+  }
+  .scroll-x {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    min-width: 0;
+  }
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

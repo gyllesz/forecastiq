@@ -1,0 +1,294 @@
+{
+ "captured_at": "2026-10-19T14:16:22.849Z",
+ "source": "recorded from the live engine at http://127.0.0.1:8231",
+ "responses": {
+  "POST /datasets/lilly {\"frequency\":\"monthly\"}": {
+   "file": "responses/r0001.json",
+   "status": 201
+  },
+  "POST /runs {\"as_of\":\"2025-06\",\"dataset_id\":\"221e8e97-1b90-4f69-a988-c003bc9d5ac9\"}": {
+   "file": "responses/r0002.json",
+   "status": 200
+  },
+  "GET /runs/6454caf5-4c53-4f36-bcea-6e9fc818dbcb": {
+   "file": "responses/r0003.json",
+   "status": 200
+  },
+  "GET /runs/6454caf5-4c53-4f36-bcea-6e9fc818dbcb/arrived": {
+   "file": "responses/r0004.json",
+   "status": 200
+  },
+  "GET /runs/6454caf5-4c53-4f36-bcea-6e9fc818dbcb/headline": {
+   "file": "responses/r0005.json",
+   "status": 200
+  },
+  "GET /runs/6454caf5-4c53-4f36-bcea-6e9fc818dbcb/phasing?annual_total=100": {
+   "file": "responses/r0006.json",
+   "status": 200
+  },
+  "GET /runs/6454caf5-4c53-4f36-bcea-6e9fc818dbcb/miss?month=2025-06&product=BRAND-A": {
+   "file": "responses/r0007.json",
+   "status": 200
+  },
+  "GET /runs/6454caf5-4c53-4f36-bcea-6e9fc818dbcb/miss?month=2025-06&product=BRAND-B": {
+   "file": "responses/r0008.json",
+   "status": 200
+  },
+  "GET /runs/6454caf5-4c53-4f36-bcea-6e9fc818dbcb/miss?month=2025-06&product=BRAND-C": {
+   "file": "responses/r0009.json",
+   "status": 200
+  },
+  "GET /runs/6454caf5-4c53-4f36-bcea-6e9fc818dbcb/miss?month=2025-06&product=BRAND-D": {
+   "file": "responses/r0010.json",
+   "status": 200
+  },
+  "GET /runs/6454caf5-4c53-4f36-bcea-6e9fc818dbcb/miss?month=2025-06&product=BRAND-E": {
+   "file": "responses/r0011.json",
+   "status": 200
+  },
+  "GET /runs/6454caf5-4c53-4f36-bcea-6e9fc818dbcb/miss?month=2025-06&product=BRAND-F": {
+   "file": "responses/r0012.json",
+   "status": 200
+  },
+  "GET /runs/6454caf5-4c53-4f36-bcea-6e9fc818dbcb/miss?month=2025-03&product=BRAND-A": {
+   "file": "responses/r0013.json",
+   "status": 200
+  },
+  "GET /runs/6454caf5-4c53-4f36-bcea-6e9fc818dbcb/miss?month=2025-05&product=BRAND-A": {
+   "file": "responses/r0014.json",
+   "status": 200
+  },
+  "GET /runs/6454caf5-4c53-4f36-bcea-6e9fc818dbcb/miss?month=2025-04&product=BRAND-B": {
+   "file": "responses/r0015.json",
+   "status": 200
+  },
+  "GET /runs/6454caf5-4c53-4f36-bcea-6e9fc818dbcb/miss?month=2025-05&product=BRAND-B": {
+   "file": "responses/r0016.json",
+   "status": 200
+  },
+  "GET /runs/6454caf5-4c53-4f36-bcea-6e9fc818dbcb/miss?month=2025-03&product=BRAND-B": {
+   "file": "responses/r0017.json",
+   "status": 200
+  },
+  "GET /runs/6454caf5-4c53-4f36-bcea-6e9fc818dbcb/miss?month=2025-04&product=BRAND-A": {
+   "file": "responses/r0018.json",
+   "status": 200
+  },
+  "GET /runs/6454caf5-4c53-4f36-bcea-6e9fc818dbcb/miss?month=2025-03&product=BRAND-C": {
+   "file": "responses/r0019.json",
+   "status": 200
+  },
+  "GET /runs/6454caf5-4c53-4f36-bcea-6e9fc818dbcb/miss?month=2025-04&product=BRAND-C": {
+   "file": "responses/r0020.json",
+   "status": 200
+  },
+  "GET /runs/6454caf5-4c53-4f36-bcea-6e9fc818dbcb/miss?month=2025-05&product=BRAND-C": {
+   "file": "responses/r0021.json",
+   "status": 200
+  },
+  "GET /runs/6454caf5-4c53-4f36-bcea-6e9fc818dbcb/miss?month=2025-03&product=BRAND-D": {
+   "file": "responses/r0022.json",
+   "status": 200
+  },
+  "GET /runs/6454caf5-4c53-4f36-bcea-6e9fc818dbcb/miss?month=2025-05&product=BRAND-D": {
+   "file": "responses/r0023.json",
+   "status": 200
+  },
+  "GET /runs/6454caf5-4c53-4f36-bcea-6e9fc818dbcb/miss?month=2025-04&product=BRAND-D": {
+   "file": "responses/r0024.json",
+   "status": 200
+  },
+  "GET /runs/6454caf5-4c53-4f36-bcea-6e9fc818dbcb/miss?month=2025-05&product=BRAND-E": {
+   "file": "responses/r0025.json",
+   "status": 200
+  },
+  "GET /runs/6454caf5-4c53-4f36-bcea-6e9fc818dbcb/miss?month=2025-04&product=BRAND-E": {
+   "file": "responses/r0026.json",
+   "status": 200
+  },
+  "GET /runs/6454caf5-4c53-4f36-bcea-6e9fc818dbcb/miss?month=2025-03&product=BRAND-E": {
+   "file": "responses/r0027.json",
+   "status": 200
+  },
+  "GET /runs/6454caf5-4c53-4f36-bcea-6e9fc818dbcb/miss?month=2025-03&product=BRAND-F": {
+   "file": "responses/r0028.json",
+   "status": 200
+  },
+  "GET /runs/6454caf5-4c53-4f36-bcea-6e9fc818dbcb/miss?month=2025-04&product=BRAND-F": {
+   "file": "responses/r0029.json",
+   "status": 200
+  },
+  "GET /runs/6454caf5-4c53-4f36-bcea-6e9fc818dbcb/miss?month=2025-05&product=BRAND-F": {
+   "file": "responses/r0030.json",
+   "status": 200
+  },
+  "GET /runs/6454caf5-4c53-4f36-bcea-6e9fc818dbcb/miss?month=2025-01&product=BRAND-A": {
+   "file": "responses/r0031.json",
+   "status": 200
+  },
+  "GET /runs/6454caf5-4c53-4f36-bcea-6e9fc818dbcb/miss?month=2025-02&product=BRAND-A": {
+   "file": "responses/r0032.json",
+   "status": 200
+  },
+  "GET /runs/6454caf5-4c53-4f36-bcea-6e9fc818dbcb/drivers?product=BRAND-A": {
+   "file": "responses/r0033.json",
+   "status": 200
+  },
+  "GET /runs/6454caf5-4c53-4f36-bcea-6e9fc818dbcb/adjustments?product=BRAND-A": {
+   "file": "responses/r0034.json",
+   "status": 200
+  },
+  "POST /runs/6454caf5-4c53-4f36-bcea-6e9fc818dbcb/scenario {\"annual_total\":100,\"product\":\"BRAND-A\",\"target_cover_weeks\":4}": {
+   "file": "responses/r0035.json",
+   "status": 200
+  },
+  "POST /datasets/lilly {\"brands\":[\"BRAND-A\"],\"frequency\":\"weekly\"}": {
+   "file": "responses/r0036.json",
+   "status": 201
+  },
+  "GET /datasets/94e53e93-654d-458d-8442-576aadbe4ebd/customers?as_of=2025-06&product=BRAND-A": {
+   "file": "responses/r0037.json",
+   "status": 200
+  },
+  "GET /runs/6454caf5-4c53-4f36-bcea-6e9fc818dbcb/miss?month=2025-01&product=BRAND-B": {
+   "file": "responses/r0038.json",
+   "status": 200
+  },
+  "GET /runs/6454caf5-4c53-4f36-bcea-6e9fc818dbcb/miss?month=2025-02&product=BRAND-B": {
+   "file": "responses/r0039.json",
+   "status": 200
+  },
+  "GET /runs/6454caf5-4c53-4f36-bcea-6e9fc818dbcb/drivers?product=BRAND-B": {
+   "file": "responses/r0040.json",
+   "status": 200
+  },
+  "GET /runs/6454caf5-4c53-4f36-bcea-6e9fc818dbcb/adjustments?product=BRAND-B": {
+   "file": "responses/r0041.json",
+   "status": 200
+  },
+  "POST /runs/6454caf5-4c53-4f36-bcea-6e9fc818dbcb/scenario {\"annual_total\":100,\"product\":\"BRAND-B\",\"target_cover_weeks\":4}": {
+   "file": "responses/r0042.json",
+   "status": 200
+  },
+  "POST /datasets/lilly {\"brands\":[\"BRAND-B\"],\"frequency\":\"weekly\"}": {
+   "file": "responses/r0043.json",
+   "status": 201
+  },
+  "GET /datasets/08177586-1e95-4ba4-8b6e-5ce9699bef82/customers?as_of=2025-06&product=BRAND-B": {
+   "file": "responses/r0044.json",
+   "status": 200
+  },
+  "GET /runs/6454caf5-4c53-4f36-bcea-6e9fc818dbcb/miss?month=2025-01&product=BRAND-C": {
+   "file": "responses/r0045.json",
+   "status": 200
+  },
+  "GET /runs/6454caf5-4c53-4f36-bcea-6e9fc818dbcb/miss?month=2025-02&product=BRAND-C": {
+   "file": "responses/r0046.json",
+   "status": 200
+  },
+  "GET /runs/6454caf5-4c53-4f36-bcea-6e9fc818dbcb/adjustments?product=BRAND-C": {
+   "file": "responses/r0047.json",
+   "status": 200
+  },
+  "GET /runs/6454caf5-4c53-4f36-bcea-6e9fc818dbcb/drivers?product=BRAND-C": {
+   "file": "responses/r0048.json",
+   "status": 200
+  },
+  "POST /runs/6454caf5-4c53-4f36-bcea-6e9fc818dbcb/scenario {\"annual_total\":100,\"product\":\"BRAND-C\",\"target_cover_weeks\":4}": {
+   "file": "responses/r0049.json",
+   "status": 200
+  },
+  "POST /datasets/lilly {\"brands\":[\"BRAND-C\"],\"frequency\":\"weekly\"}": {
+   "file": "responses/r0050.json",
+   "status": 201
+  },
+  "GET /datasets/0e053872-9149-4524-b1c6-2b8cab2c6085/customers?as_of=2025-06&product=BRAND-C": {
+   "file": "responses/r0051.json",
+   "status": 200
+  },
+  "GET /runs/6454caf5-4c53-4f36-bcea-6e9fc818dbcb/miss?month=2025-01&product=BRAND-D": {
+   "file": "responses/r0052.json",
+   "status": 200
+  },
+  "GET /runs/6454caf5-4c53-4f36-bcea-6e9fc818dbcb/miss?month=2025-02&product=BRAND-D": {
+   "file": "responses/r0053.json",
+   "status": 200
+  },
+  "GET /runs/6454caf5-4c53-4f36-bcea-6e9fc818dbcb/adjustments?product=BRAND-D": {
+   "file": "responses/r0054.json",
+   "status": 200
+  },
+  "GET /runs/6454caf5-4c53-4f36-bcea-6e9fc818dbcb/drivers?product=BRAND-D": {
+   "file": "responses/r0055.json",
+   "status": 200
+  },
+  "POST /runs/6454caf5-4c53-4f36-bcea-6e9fc818dbcb/scenario {\"annual_total\":100,\"product\":\"BRAND-D\",\"target_cover_weeks\":4}": {
+   "file": "responses/r0056.json",
+   "status": 200
+  },
+  "POST /datasets/lilly {\"brands\":[\"BRAND-D\"],\"frequency\":\"weekly\"}": {
+   "file": "responses/r0057.json",
+   "status": 201
+  },
+  "GET /datasets/82c6431f-4052-48ff-9874-cff9024262ea/customers?as_of=2025-06&product=BRAND-D": {
+   "file": "responses/r0058.json",
+   "status": 200
+  },
+  "GET /runs/6454caf5-4c53-4f36-bcea-6e9fc818dbcb/miss?month=2025-01&product=BRAND-E": {
+   "file": "responses/r0059.json",
+   "status": 200
+  },
+  "GET /runs/6454caf5-4c53-4f36-bcea-6e9fc818dbcb/miss?month=2025-02&product=BRAND-E": {
+   "file": "responses/r0060.json",
+   "status": 200
+  },
+  "GET /runs/6454caf5-4c53-4f36-bcea-6e9fc818dbcb/drivers?product=BRAND-E": {
+   "file": "responses/r0061.json",
+   "status": 200
+  },
+  "GET /runs/6454caf5-4c53-4f36-bcea-6e9fc818dbcb/adjustments?product=BRAND-E": {
+   "file": "responses/r0062.json",
+   "status": 200
+  },
+  "POST /runs/6454caf5-4c53-4f36-bcea-6e9fc818dbcb/scenario {\"annual_total\":100,\"product\":\"BRAND-E\",\"target_cover_weeks\":4}": {
+   "file": "responses/r0063.json",
+   "status": 200
+  },
+  "POST /datasets/lilly {\"brands\":[\"BRAND-E\"],\"frequency\":\"weekly\"}": {
+   "file": "responses/r0064.json",
+   "status": 201
+  },
+  "GET /datasets/4d6c8f8d-832c-4cc3-bac8-6bc6a9dd6a0d/customers?as_of=2025-06&product=BRAND-E": {
+   "file": "responses/r0065.json",
+   "status": 200
+  },
+  "GET /runs/6454caf5-4c53-4f36-bcea-6e9fc818dbcb/miss?month=2025-01&product=BRAND-F": {
+   "file": "responses/r0066.json",
+   "status": 200
+  },
+  "GET /runs/6454caf5-4c53-4f36-bcea-6e9fc818dbcb/miss?month=2025-02&product=BRAND-F": {
+   "file": "responses/r0067.json",
+   "status": 200
+  },
+  "POST /runs/6454caf5-4c53-4f36-bcea-6e9fc818dbcb/scenario {\"annual_total\":100,\"product\":\"BRAND-F\",\"target_cover_weeks\":4}": {
+   "file": "responses/r0068.json",
+   "status": 409
+  },
+  "GET /runs/6454caf5-4c53-4f36-bcea-6e9fc818dbcb/adjustments?product=BRAND-F": {
+   "file": "responses/r0069.json",
+   "status": 200
+  },
+  "GET /runs/6454caf5-4c53-4f36-bcea-6e9fc818dbcb/drivers?product=BRAND-F": {
+   "file": "responses/r0070.json",
+   "status": 409
+  },
+  "POST /datasets/lilly {\"brands\":[\"BRAND-F\"],\"frequency\":\"weekly\"}": {
+   "file": "responses/r0071.json",
+   "status": 201
+  },
+  "GET /datasets/30139362-4acc-42fb-8c56-842c870619e4/customers?as_of=2025-06&product=BRAND-F": {
+   "file": "responses/r0072.json",
+   "status": 200
+  }
+ }
+}
