@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // The platform (own package, own lint) lives in platform/.
+    "platform/**",
     // CSS tokens are intentional hex values. Do not lint.
     "app/globals.css",
     // ESLint config contains hex in rule message examples. Do not lint.

@@ -1,0 +1,3 @@
+# The platform (engine, Terraform, Kubernetes) is not part of the landing page build.
+platform/
+.github/

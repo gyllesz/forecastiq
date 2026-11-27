@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* The platform folder holds no landing page markup: keep it out of class scanning. */
+@source not "../platform";
 
 /* Mobile first: base styles are the phone, min-width queries enlarge.
    Tokens follow the approved split-hero mockup (docs/layout-options-2026-10-20/option-b-split-hero-v3.html). */
