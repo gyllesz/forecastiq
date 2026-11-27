@@ -19,7 +19,7 @@ flowchart LR
     GA[GitHub Actions<br/>test, scan, build] --> GHCR[(GHCR images)]
   end
   subgraph az[Azure]
-    TF[Terraform] --> CAE["Container Apps<br/>web public, engine internal"]
+    TF[Terraform] --> CAE["Container Apps: one app<br/>web public, engine sidecar"]
   end
   GA -->|manual approval| TF
   GHCR -->|image pull| CAE
@@ -178,7 +178,8 @@ for ns in Microsoft.App Microsoft.OperationalInsights Microsoft.Consumption Micr
 done
 
 # 2. Check which regions the subscription allows. Azure for Students limits them by policy;
-#    pick one that appears here and that offers Container Apps, then set `location`.
+#    the allowed ones on the first deployment were newzealandnorth, eastasia, indonesiacentral,
+#    malaysiawest and koreacentral; pick one and set `location`.
 az account list-locations --query "[?metadata.regionCategory=='Recommended'].name" -o tsv
 az policy assignment list --query "[].{name:displayName, params:parameters}" -o json
 ```
@@ -196,13 +197,15 @@ terraform output web_url
 
 Push the repo and let CI publish the images to GHCR first, and make the two packages public (GitHub, Packages, Package settings): the apps cannot start without images, and a public package means no registry token has to be stored (a token given to Terraform lands in the state file).
 
-What it creates: a resource group, a Log Analytics workspace, a Container Apps environment, the engine app (internal, 1 replica at most, 0.5 vCPU, 1 GiB) and the web app (public, up to 2 replicas, 0.25 vCPU, 0.5 GiB).
+What it creates: a resource group, a Log Analytics workspace, a Container Apps environment and one public Container App with two containers that share a network: the web app (0.25 vCPU, 0.5 GiB) and the engine as a sidecar (0.75 vCPU, 1.5 GiB), 1.0 vCPU and 2.0 GiB together, at most one replica. The web app calls the engine at `http://127.0.0.1:8000` and the engine has no ingress, so nothing outside the replica can reach it. A separate internal engine app was tried and does not work on this subscription: the student subscription gets an "express" Container Apps environment, which gave no usable internal address for the engine and refuses plain HTTP between apps (`ExpressAllowInsecureNotSupported`). A forecast run uses up to about 1.3 GiB, so keep the engine at 1.5 GiB or more.
+
+**Region.** The Azure for Students policy forbids the Australian regions. The allowed ones on this subscription are `newzealandnorth` (used), `eastasia`, `indonesiacentral`, `malaysiawest` and `koreacentral`. `location` defaults to `newzealandnorth`.
 
 ### Cost
 
 - Container Apps has a monthly free grant of 180,000 vCPU-seconds, 360,000 GiB-seconds and 2 million requests per subscription ([billing](https://learn.microsoft.com/en-us/azure/container-apps/billing)). Whether that grant is applied to Azure for Students credit is not confirmed; assume it may not be.
-- Default (`demo_mode = false`): both apps scale to zero, so there is no usage charge when idle. Cost of that: the first visit waits for a cold start, and the engine keeps runs and datasets on its own disk, so after a scale-down or restart they are gone and the app asks you to upload again.
-- `demo_mode = true` keeps one engine replica running. It is billed at a reduced idle rate when it is not serving requests. My estimate: 0.5 vCPU and 1 GiB for a 30-day month is about 1.3 million vCPU-seconds and 2.6 million GiB-seconds. At the published rates I remember (idle US$0.000003 per vCPU-second, US$0.000003 per GiB-second; the pricing page did not show rates to me, so check the [calculator](https://azure.microsoft.com/pricing/calculator/?service=container-apps)), that is about US$10 to US$12 a month with or without the free grant. Turn it on for a demo and off afterwards.
+- Default (`demo_mode = false`): the app scales to zero, so there is no usage charge when idle. Cost of that: the first visit waits for a cold start, and the engine keeps runs and datasets on its own disk, so after a scale-down or restart they are gone and the app asks you to upload again.
+- `demo_mode = true` keeps the one replica (web plus engine) running. It is billed at a reduced idle rate when it is not serving requests. My estimate: 1.0 vCPU and 2.0 GiB for a 30-day month is about 2.6 million vCPU-seconds and 5.3 million GiB-seconds. At the published rates I remember (idle US$0.000003 per vCPU-second, US$0.000003 per GiB-second; the pricing page did not show rates to me, so check the [calculator](https://azure.microsoft.com/pricing/calculator/?service=container-apps)), that is about US$22 to US$24 a month with or without the free grant. Turn it on for a demo and off afterwards.
 
 ### Budget alerts
 

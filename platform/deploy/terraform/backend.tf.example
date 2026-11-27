@@ -1,6 +1,6 @@
 # Remote state, so state survives your laptop and a CI job can read it.
 # 1. Create the storage once, by hand (it cannot be created by the config that uses it):
-#      az group create -n rg-forecastiq-tfstate -l australiaeast
+#      az group create -n rg-forecastiq-tfstate -l newzealandnorth
 #      az storage account create -n <unique-name> -g rg-forecastiq-tfstate --sku Standard_LRS
 #      az storage container create -n tfstate --account-name <unique-name>
 # 2. Copy this file to backend.tf, fill in the storage account name, run `terraform init -migrate-state`.

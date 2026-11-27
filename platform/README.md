@@ -53,7 +53,7 @@ flowchart LR
     GA[GitHub Actions<br/>test, scan, build] --> GHCR[(GHCR images)]
   end
   subgraph az[Azure]
-    TF[Terraform] --> CAE["Container Apps<br/>web public, engine internal"]
+    TF[Terraform] --> CAE["Container Apps: one app<br/>web public, engine sidecar"]
   end
   GA -->|manual approval| TF
   GHCR -->|image pull| CAE

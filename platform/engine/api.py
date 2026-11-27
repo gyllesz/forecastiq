@@ -1,6 +1,7 @@
 """Local ForecastIQ backend. Start with: uv run uvicorn api:app"""
 from contextlib import asynccontextmanager
 import io
+import hmac
 import os
 import time
 from pathlib import Path
@@ -21,6 +22,9 @@ from forecastbench.metrics import Metrics
 
 # Probes and scrapes arrive every few seconds; leave them out of the request metrics.
 QUIET_PATHS = {"/metrics", "/healthz", "/ready"}
+# The only paths reachable without the shared key: container probes call the container directly
+# and carry no header. Both answer with a status only; /metrics, docs and every API route need the key.
+PROBE_PATHS = {"/healthz", "/ready"}
 
 
 class ColumnMapping(BaseModel):
@@ -140,6 +144,20 @@ def create_app(storage_dir=None):
                        allow_headers=["Content-Type"], expose_headers=["Content-Disposition"])
 
     app.state.metrics = Metrics()
+
+    # Shared-key gate. On Azure Container Apps "express" environments an app cannot be kept
+    # private, so the engine has a public address and this key (known only to the web app) is
+    # what keeps strangers out. Unset or empty means no check, so compose, kind and tests are
+    # unchanged. Added before the metrics middleware so that rejected requests are still counted.
+    @app.middleware("http")
+    async def require_shared_key(request: Request, call_next):
+        expected = os.environ.get("ENGINE_SHARED_KEY", "")
+        if not expected or (request.method == "GET" and request.url.path in PROBE_PATHS):
+            return await call_next(request)
+        given = request.headers.get("x-engine-key", "")
+        if hmac.compare_digest(given.encode(), expected.encode()):
+            return await call_next(request)
+        return JSONResponse(status_code=401, content={"detail": "Unauthorized"})
 
     @app.middleware("http")
     async def count_requests(request: Request, call_next):
