@@ -29,14 +29,16 @@ async function forward(
     return Response.json({ detail: "Request too large" }, { status: 413 });
   let response: Response;
   try {
+    // Only the content type is passed on from the browser. The shared key, when configured,
+    // is added here on the server and never sent back (the response headers are filtered below).
+    const outgoing = new Headers();
+    if (body)
+      outgoing.set("Content-Type", request.headers.get("content-type") ?? "application/json");
+    const key = process.env.ENGINE_SHARED_KEY;
+    if (key) outgoing.set("X-Engine-Key", key);
     response = await fetch(target, {
       method: request.method,
-      headers: body
-        ? {
-            "Content-Type":
-              request.headers.get("content-type") ?? "application/json",
-          }
-        : undefined,
+      headers: outgoing,
       body,
       cache: "no-store",
       signal: AbortSignal.timeout(170000),
