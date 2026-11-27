@@ -1,24 +1,73 @@
-# Keeps pinned action SHAs, npm and Python packages, Docker base images and Terraform providers current.
+# Weekly, one grouped pull request per ecosystem and folder, at most two open at a time.
+# npm major versions are ignored: upgrade those by hand (Next.js, React and ESLint majors break builds).
 version: 2
 updates:
   - package-ecosystem: github-actions
     directory: /
-    schedule: {interval: weekly}
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 2
+    groups:
+      github_actions_root:
+        patterns: ["*"]
   - package-ecosystem: npm
     directory: /
-    schedule: {interval: weekly}
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 2
+    groups:
+      npm_root:
+        patterns: ["*"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: npm
     directory: /platform
-    schedule: {interval: weekly}
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 2
+    groups:
+      npm_platform:
+        patterns: ["*"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: pip
     directory: /platform/engine
-    schedule: {interval: weekly}
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 2
+    groups:
+      pip_platform_engine:
+        patterns: ["*"]
   - package-ecosystem: docker
     directory: /platform
-    schedule: {interval: weekly}
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 2
+    groups:
+      docker_platform:
+        patterns: ["*"]
   - package-ecosystem: docker
     directory: /platform/engine
-    schedule: {interval: weekly}
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 2
+    groups:
+      docker_platform_engine:
+        patterns: ["*"]
   - package-ecosystem: terraform
     directory: /platform/deploy/terraform
-    schedule: {interval: weekly}
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 2
+    groups:
+      terraform_platform_deploy_terraform:
+        patterns: ["*"]
