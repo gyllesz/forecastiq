@@ -18,6 +18,8 @@ import {
 
 type Busy = null | "reading" | "building";
 
+const SAMPLE_FILES = ["orders.xlsx", "pharmacy-sales.xlsx", "wholesaler-stock.xlsx"];
+
 /** While a file is read its kind is not known; its name usually says it. Confirmed once read. */
 function guessKind(name: string): Kind | null {
   if (/order|purchas/i.test(name)) return "orders";
@@ -100,6 +102,24 @@ export function UploadStep({
     if (!found.length && checkSet(next).ready) await build(next);
   }
 
+  // Invented demo workbooks served from public/sample, for a visitor who has no files of their own.
+  async function loadSamples() {
+    setBusy("reading");
+    try {
+      const picked = await Promise.all(
+        SAMPLE_FILES.map(async (name) => {
+          const res = await fetch(`/sample/${name}`);
+          if (!res.ok) throw new Error(name);
+          return new File([await res.blob()], name);
+        }),
+      );
+      await add(picked);
+    } catch {
+      setErrors(["The sample files could not be loaded. Try again."]);
+      setBusy(null);
+    }
+  }
+
   const onDrop = (e: DragEvent) => {
     e.preventDefault();
     setOver(false);
@@ -133,6 +153,15 @@ export function UploadStep({
           {"Upload this month's files"}
         </Btn>
         <span>Orders, pharmacy sales and wholesaler stock, as CSV or Excel. Or drop them here.</span>
+        <button
+          type="button"
+          disabled={working}
+          onClick={() => void loadSamples()}
+          className="min-h-11 px-2 font-semibold text-ink underline underline-offset-4 enabled:hover:opacity-80 disabled:cursor-not-allowed disabled:text-muted-ink"
+          data-testid="use-samples"
+        >
+          Use sample files
+        </button>
         <input
           id={inputId}
           ref={input}

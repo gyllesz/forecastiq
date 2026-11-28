@@ -75,10 +75,11 @@ export function ReportStep({ ctx }: { ctx: Ctx }) {
     }
   }
   return (
-    <>
+    // One reading column, centred on wide screens like Upload; the brand picker moves with it.
+    <div className="flex w-full flex-col gap-3 desk:mx-auto desk:max-w-report desk:gap-4" data-testid="report-step">
       <BrandPicker ctx={ctx} />
       <NoForecast ctx={ctx} />
-      <section className="flex max-w-report flex-col gap-3 rounded-lg bg-panel p-3.5" aria-label={`${brandName(brand)} report`}>
+      <section className="flex flex-col gap-3 rounded-lg bg-panel p-3.5" aria-label={`${brandName(brand)} report`}>
         {phasing && (
           <div className="mb-2 flex flex-col gap-0.5">
             <p className="say" data-testid="report-headline">
@@ -185,6 +186,6 @@ export function ReportStep({ ctx }: { ctx: Ctx }) {
           {status}
         </p>
       </section>
-    </>
+    </div>
   );
 }

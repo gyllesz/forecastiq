@@ -9,10 +9,20 @@ test("Upload comes first, with one action; the other steps wait for data", async
   const nav = page.locator("nav[aria-label=Steps]");
   await expect(nav.getByRole("button")).toHaveText(["Upload", "Snapshot", "Plan", "Report"]);
   await expect(page.getByTestId("upload-files")).toHaveText(/^Upload this month.s files$/, { timeout: 60000 });
-  await expect(page.locator("main").getByRole("button")).toHaveCount(1);
+  // One main action, plus sample files for a visitor who has none.
+  await expect(page.locator("main").getByRole("button")).toHaveText([/^Upload this month.s files$/, "Use sample files"]);
   await expect(page.getByTestId("as-of")).toHaveCount(0);
   for (const name of ["Snapshot", "Plan", "Report"]) await expect(nav.getByRole("button", { name })).toBeDisabled();
   await noSidewaysScroll(page);
+  expect(errors).toEqual([]);
+});
+
+test("a visitor with no files: Use sample files lists the three files and builds the forecast", async ({ page }) => {
+  const errors = watch(page);
+  await page.goto("/");
+  await page.getByRole("button", { name: "Use sample files" }).click({ timeout: 60000 });
+  await expect(page.getByTestId("file-list").locator("li")).toHaveCount(3);
+  await expect(page.getByTestId("snapshot-sentence")).toHaveText(JUNE_SENTENCE, { timeout: 60000 });
   expect(errors).toEqual([]);
 });
 
