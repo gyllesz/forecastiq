@@ -163,7 +163,7 @@ test("Plan: picker row with the main action, the month table, By product, one di
   const products = page.getByTestId("products");
   await expect(products.getByRole("heading", { name: "By product" })).toBeVisible();
   await expect(products).toContainText("Brand A 10 mg tablet, 28");
-  await expect(page.locator(`#price-${SKUS[0]}`)).toHaveAttribute("placeholder", "A$ per unit");
+  await expect(page.locator(`#price-${SKUS[0]}`)).toHaveAttribute("placeholder", "Per unit");
   await expect(page.getByTestId("restock")).toHaveCount(0);
   await expect(page.getByTestId("worked-out")).toHaveCount(0);
   const how = page.getByTestId("how");

@@ -1,4 +1,5 @@
 "use client";
+import { useEffect, useState } from "react";
 import type { Engine } from "@/lib/engine";
 import type { MonthlySession } from "@/lib/session";
 import { monthLabel } from "@/lib/format";
@@ -81,7 +82,8 @@ function Status({ conn, session, busy, showAsOf }: { conn: Conn; session: Monthl
         Engine not reachable, no saved data
       </span>
     );
-  if (conn.kind === "connecting" || conn.kind === "stopped") return null;
+  if (conn.kind === "connecting") return <Waking />;
+  if (conn.kind === "stopped") return null;
   return (
     <span className={cn(meta, "inline-flex flex-wrap items-center gap-x-3 gap-y-1")} role="status">
       {session && showAsOf && (
@@ -120,5 +122,20 @@ export function Tabs({ tab, ready, onTab }: { tab: number; ready: boolean; onTab
         ))}
       </ul>
     </nav>
+  );
+}
+
+/** Shown only when connecting takes a while: a cloud engine that was asleep is waking. */
+function Waking() {
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    const id = setTimeout(() => setShow(true), 3000);
+    return () => clearTimeout(id);
+  }, []);
+  if (!show) return null;
+  return (
+    <span className="text-small text-top-meta" role="status" data-testid="waking">
+      Starting the forecast engine, up to a minute
+    </span>
   );
 }

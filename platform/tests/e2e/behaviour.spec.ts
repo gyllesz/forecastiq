@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { noSidewaysScroll, open, reset, setAllPrices, setPrice, SKUS, tab, upload } from "./helpers";
+import { noSidewaysScroll, open, reset, setAllPrices, setPrice, SKUS, tab, upload, watch } from "./helpers";
 
 test.beforeEach(async () => reset());
 
@@ -99,6 +99,16 @@ test("phone: the price box and every button are 44 px", async ({ page }, info) =
   await tab(page, "Plan");
   const box = await page.locator(`#price-${SKUS[0]}`).evaluate((el) => (el.closest("label") as HTMLElement).getBoundingClientRect().height);
   expect(box).toBeGreaterThanOrEqual(44);
+  // The placeholder fits inside the box: no clipped "unit".
+  const fits = await page.locator(`#price-${SKUS[0]}`).evaluate((el) => {
+    const input = el as HTMLInputElement;
+    const css = getComputedStyle(input);
+    const ctx = document.createElement("canvas").getContext("2d")!;
+    ctx.font = `${css.fontWeight} ${css.fontSize} ${css.fontFamily}`;
+    const room = input.clientWidth - parseFloat(css.paddingLeft) - parseFloat(css.paddingRight);
+    return ctx.measureText(input.placeholder).width <= room;
+  });
+  expect(fits, "price placeholder fits").toBe(true);
   for (const name of ["Snapshot", "Plan", "Report"]) {
     await tab(page, name);
     const small = await page.evaluate(() =>
@@ -108,4 +118,23 @@ test("phone: the price box and every button are 44 px", async ({ page }, info) =
     );
     expect(small, `${name} small targets`).toEqual([]);
   }
+});
+
+test("a sleeping engine: the top bar says it is starting, then the app goes live, not saved data", async ({ page }) => {
+  const errors = watch(page);
+  // A cloud engine scaled to zero answers its first health check only once it has woken.
+  let first = true;
+  await page.route("**/engine/health", async (route) => {
+    if (first) {
+      first = false;
+      await new Promise((r) => setTimeout(r, 12000));
+    }
+    await route.continue();
+  });
+  await page.goto("/");
+  await expect(page.getByTestId("waking")).toHaveText("Starting the forecast engine, up to a minute", { timeout: 10000 });
+  await expect(page.getByTestId("upload-files")).toBeVisible({ timeout: 30000 });
+  await expect(page.getByTestId("waking")).toHaveCount(0);
+  await expect(page.getByTestId("saved")).toHaveCount(0);
+  expect(errors).toEqual([]);
 });

@@ -205,12 +205,19 @@ export async function engineHealthy(timeout = 4000) {
   }
 }
 
+/**
+ * How long the first health check waits. A cloud engine scaled to zero holds its first call while
+ * it wakes (about 30 s measured on Azure), so a short wait would drop a visitor into saved data.
+ * An engine that is not there at all is answered at once by the proxy, so this costs nothing then.
+ */
+export const WAKE_WAIT_MS = 90000;
+
 export async function connect(options: { saved?: boolean; onFailure?: () => void } = {}): Promise<
   | { kind: "live"; engine: Engine }
   | { kind: "snapshot"; engine: Engine }
   | { kind: "down" }
 > {
-  if (!options.saved && (await engineHealthy(5000)))
+  if (!options.saved && (await engineHealthy(WAKE_WAIT_MS)))
     return { kind: "live", engine: new Engine(liveTransport(), options.onFailure) };
   const saved = await snapshotTransport();
   return saved ? { kind: "snapshot", engine: new Engine(saved) } : { kind: "down" };

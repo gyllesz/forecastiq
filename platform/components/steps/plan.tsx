@@ -281,7 +281,7 @@ function Products({ rows, onPrice }: { rows: ProductRow[]; onPrice: (sku: string
                     label={`Price per unit for ${productName(r.name)}, Australian dollars`}
                     value={r.price}
                     className="ml-auto w-22 desk:w-30"
-                    placeholder="A$ per unit"
+                    placeholder="Per unit"
                     onCommit={(v) => onPrice(r.sku, v)}
                   />
                 </td>
