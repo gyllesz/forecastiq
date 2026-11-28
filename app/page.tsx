@@ -1,5 +1,6 @@
 import { contributors } from "@/lib/contributors";
 import { hero, steps, type Shot } from "@/lib/shots";
+import { TryLive } from "@/components/wake-live-app";
 
 const PHONE_MAX = "(max-width: 599px)";
 
@@ -34,6 +35,7 @@ export default function Home() {
           <h1>ForecastIQ</h1>
           <p className="lede">Demand forecasts per brand, tested against simple baselines.</p>
           <p className="award">2nd Place at the Lilly × WSU Hackathon, 16 Oct 2026</p>
+          <TryLive />
         </div>
         <ShotImage shot={hero} eager />
       </header>
