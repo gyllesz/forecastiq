@@ -98,7 +98,7 @@ All commands run from `platform/` unless a path starts with `../`.
 
 Built for an Azure for Students subscription: US$100 credit for 12 months, no card. Keep your own IDs and email out of committed files: they go in `deploy/terraform/terraform.tfvars`, which is git-ignored (copy `terraform.tfvars.example`).
 
-Nothing has been created in Azure from this repo yet. `az login` and the first `terraform apply` are the owner's to run.
+Applied 27 to 28 Nov 2026 (Terraform state in `deploy/terraform/`). Live in resource group `rg-forecastiq`: `ca-forecastiq-web` and `ca-forecastiq-engine` on Azure Container Apps, both Running when checked 4 Dec 2026. The web app is at https://ca-forecastiq-web.thankfulforest-ebc4fe02.newzealandnorth.azurecontainerapps.io (cold start about 7 s).
 
 ## What the engine exposes, and what the public can reach
 
