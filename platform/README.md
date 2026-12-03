@@ -38,7 +38,7 @@ Captures: [before the trim](docs/screenshots/before/) (the hackathon app on the 
 
 ## Production deployment
 
-The app ships as two containers (web and engine), runs on Kubernetes with Prometheus and Grafana monitoring, and has Terraform for Azure Container Apps and a GitHub Actions pipeline. Everything was proven locally on a kind cluster; the Azure part is validated but not yet applied.
+The app ships as two containers (web and engine), runs on Kubernetes with Prometheus and Grafana monitoring, and has Terraform for Azure Container Apps and a GitHub Actions pipeline. Everything was proven locally on a kind cluster, and it has run live on Azure Container Apps since 27 Nov 2026 ([deploy README](deploy/README.md)).
 
 ```mermaid
 flowchart LR

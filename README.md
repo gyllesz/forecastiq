@@ -23,7 +23,7 @@ The engine tests several forecasting methods on each brand's past orders with ro
 
 ## Platform
 
-The app in `platform/` ships as two containers (web and engine), runs on Kubernetes with Prometheus and Grafana monitoring, and has Terraform for Azure Container Apps and a GitHub Actions pipeline (`.github/workflows/platform-ci.yml`). It was proven locally on a kind cluster; the Azure part is validated but not yet applied.
+The app in `platform/` ships as two containers (web and engine), runs on Kubernetes with Prometheus and Grafana monitoring, and has Terraform for Azure Container Apps and a GitHub Actions pipeline (`.github/workflows/platform-ci.yml`). It was proven locally on a kind cluster and has run live on Azure Container Apps since 27 Nov 2026 ([deploy README](platform/deploy/README.md)).
 
 ```mermaid
 flowchart LR
