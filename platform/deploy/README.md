@@ -28,15 +28,15 @@ flowchart LR
   GHCR -->|image pull| CAE
 ```
 
-![The Snapshot step in the app, served through the Ingress on a local kind cluster](docs/screenshots/app-snapshot.png)
+![The Snapshot step in the app, served through the Ingress on a local kind cluster](screenshots/app-snapshot.png)
 
 *The Snapshot step, built by the engine through the Ingress (127.0.0.1:8480). All data is invented.*
 
-![The Plan step with a twelve month forecast](docs/screenshots/app-plan.png)
+![The Plan step with a twelve month forecast](screenshots/app-plan.png)
 
 *The Plan step after a forecast was built by the engine pod.*
 
-![Grafana dashboard for the engine](docs/screenshots/grafana-dashboard.png)
+![Grafana dashboard for the engine](screenshots/grafana-dashboard.png)
 
 *Grafana "ForecastIQ engine" dashboard: request rate and latency per route, forecast duration, and runs finished, from Prometheus scraping the engine.*
 

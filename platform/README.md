@@ -2,7 +2,7 @@
 
 The ForecastIQ web app, trimmed for the public showcase. Next.js, TypeScript, Tailwind, Recharts. Four steps, in the order a finance analyst works each month: Upload, Snapshot, Plan, Report. Dark theme follows the device setting.
 
-Copied on 20 Oct 2026 from the hackathon app, unchanged, with every data file left behind. The design it implements: [element table](../docs/trimmed-app-2026-10-20/ELEMENTS.md) and [mockup](../docs/trimmed-app-2026-10-20/trimmed-app-mockup.html).
+Copied on 20 Oct 2026 from the hackathon app, unchanged, with every data file left behind.
 
 All data here is invented: brands `BRAND-A` to `BRAND-F`, wholesalers `WHOLESALER ONE PTY LTD` and on. It was generated with a fixed seed; the three workbooks are in `engine/data/`:
 
@@ -34,8 +34,6 @@ node scripts/shots.mjs http://127.0.0.1:3201 docs/screenshots/after --html   # d
 
 `scripts/shots.mjs` uploads the three files headlessly and saves `{1-upload,2-snapshot,3-plan,4-sheet,5-report}-dark-{1440,390}.png`, the names `../scripts/prepare-shots.py` reads, plus the approved design's extra states: `1b-upload-early` (a file that ends a month early), `3c-plan-factor` (a factor included, prices entered) and `3d-plan-factor-removed` (with Undo). `--html` also saves each step's rendered page for slopcheck.
 
-Captures: [before the trim](docs/screenshots/before/) (the hackathon app on the same invented data) and [after](docs/screenshots/after/).
-
 ## Production deployment
 
 The app ships as two containers (web and engine), runs on Kubernetes with Prometheus and Grafana monitoring, and has Terraform for Azure Container Apps and a GitHub Actions pipeline. Everything was proven locally on a kind cluster, and it has run live on Azure Container Apps since 27 Nov 2026 ([deploy README](deploy/README.md)).
@@ -62,6 +60,6 @@ flowchart LR
   GHCR -->|image pull| CAE
 ```
 
-![The Plan step served through the Ingress on a local kind cluster](deploy/docs/screenshots/app-plan.png)
+![The Plan step served through the Ingress on a local kind cluster](deploy/screenshots/app-plan.png)
 
 Run steps, more screenshots, terminal proof and the design trade-offs: [deploy/README.md](deploy/README.md) and [deploy/LEARNING.md](deploy/LEARNING.md). The engine used by those images is in `engine/`.

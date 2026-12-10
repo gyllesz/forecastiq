@@ -19,7 +19,6 @@ The engine tests several forecasting methods on each brand's past orders with ro
 |---|---|
 | `app/`, `components/`, `public/` | The showcase landing page (Next.js, Tailwind), deployed by Vercel from the repository root |
 | `platform/` | The working app and its production deployment: web app, Python forecasting engine, containers, Kubernetes, monitoring, Terraform for Azure, CI |
-| `docs/` | Design notes and approved mockups |
 
 ## Platform
 
@@ -48,6 +47,6 @@ flowchart LR
 ```
 
 
-![The Plan step served through the Ingress on a local Kubernetes cluster](platform/deploy/docs/screenshots/app-plan.png)
+![The Plan step served through the Ingress on a local Kubernetes cluster](platform/deploy/screenshots/app-plan.png)
 
 Run steps, more screenshots, terminal proof and design trade-offs: [platform/deploy/README.md](platform/deploy/README.md) and [platform/deploy/LEARNING.md](platform/deploy/LEARNING.md).
