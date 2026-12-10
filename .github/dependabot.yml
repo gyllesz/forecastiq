@@ -53,6 +53,10 @@ updates:
     groups:
       docker_platform:
         patterns: ["*"]
+    # Stay on the long-term support Node (22); digest and minor updates still come through.
+    ignore:
+      - dependency-name: "node"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: docker
     directory: /platform/engine
     schedule:
@@ -62,6 +66,10 @@ updates:
     groups:
       docker_platform_engine:
         patterns: ["*"]
+    # Stay on Python 3.11: on 3.15 the engine's packages have to compile and the image fails to build.
+    ignore:
+      - dependency-name: "python"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
   - package-ecosystem: terraform
     directory: /platform/deploy/terraform
     schedule:
@@ -71,3 +79,8 @@ updates:
     groups:
       terraform_platform_deploy_terraform:
         patterns: ["*"]
+    # Provider majors change required blocks (azurerm 5 needs node_provisioning_profile
+    # on AKS) and touch live infra: upgrade those by hand with a plan, not by bot.
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
