@@ -4,13 +4,13 @@
 # Stage 1 installs the Python packages into a folder; stage 2 copies only that
 # folder and the source into a slim base, so compilers and pip caches never ship.
 
-FROM python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34 AS build
+FROM python:3.11-slim@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d AS build
 WORKDIR /build
 COPY requirements.txt .
 RUN pip install --no-cache-dir --require-hashes --prefix=/install -r requirements.txt \
  && find /install -type d \( -name tests -o -name __pycache__ \) -prune -exec rm -rf {} +
 
-FROM python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34 AS runtime
+FROM python:3.11-slim@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d AS runtime
 # lightgbm needs the OpenMP runtime; nothing else is installed from apt.
 RUN apt-get update \
  && apt-get install -y --no-install-recommends libgomp1 \
